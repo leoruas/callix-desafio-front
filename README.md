@@ -46,8 +46,9 @@ Antes, suba a API (porta 3000 por padrão).
 | `VITE_API_BASE_URL` | `http://localhost:3000/api` | Endereço da API, já com o prefixo `/api`.                                                                 |
 | `VITE_POSTHOG_KEY`  | vazio                       | Chave pública do projeto no PostHog. Sem ela, o PostHog não é iniciado e todas as flags ficam desligadas. |
 | `VITE_POSTHOG_HOST` | `https://us.i.posthog.com`  | Instância do PostHog (US ou EU).                                                                          |
+| `VITE_BASE_PATH`    | `/`                         | Caminho base onde o app é servido (opção `base` do Vite). Só mude se o app ficar num subcaminho.          |
 
-Todas são lidas num só lugar, [src/config/env.ts](src/config/env.ts). O resto do app nunca acessa `import.meta.env` diretamente.
+As três primeiras são lidas num só lugar, [src/config/env.ts](src/config/env.ts). O resto do app nunca acessa `import.meta.env` diretamente. A `VITE_BASE_PATH` é lida no build, pelo [vite.config.ts](vite.config.ts) (com `loadEnv`, então vale tanto do `.env` quanto do ambiente).
 
 ## Estrutura
 
